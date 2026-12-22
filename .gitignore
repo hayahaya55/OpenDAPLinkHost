@@ -1,0 +1,26 @@
+# Build & packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Runtime state & logs
+logs/
+*.log
+*.log.*
+open_daplink_host.ini
+
+# User-imported external FLM directory (runtime writable)
+/flm/
+
+# IDE / OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

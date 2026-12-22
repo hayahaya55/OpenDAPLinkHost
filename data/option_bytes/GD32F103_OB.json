@@ -1,0 +1,60 @@
+{
+  "name": "GD32F103 Option Bytes",
+  "base_address": "0x1FFFF800",
+  "length": 16,
+  "default_bytes": [
+    165,
+    90,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0
+  ],
+  "notes": "GD32F103 FMC_OB 选项字节参考模板。",
+  "fields": [
+    {
+      "name": "SPC",
+      "label": "安全保护 (SPC)",
+      "byte_offset": 0,
+      "bit_offset": 0,
+      "bit_width": 8,
+      "choices": [
+        {
+          "value": "0xA5",
+          "label": "0xA5 - 无保护"
+        },
+        {
+          "value": "0x00",
+          "label": "0x00 - 启用保护"
+        }
+      ]
+    },
+    {
+      "name": "nWDG_HW",
+      "label": "看门狗模式 (nWDG_HW)",
+      "byte_offset": 2,
+      "bit_offset": 0,
+      "bit_width": 1,
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - 软件看门狗"
+        },
+        {
+          "value": "0",
+          "label": "0 - 硬件看门狗"
+        }
+      ]
+    }
+  ]
+}

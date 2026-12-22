@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <!-- Base squircle gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="44%" stop-color="#111C38"/>
+      <stop offset="100%" stop-color="#090F1E"/>
+    </linearGradient>
+
+    <!-- Soft ambient cyan glow at top-left -->
+    <radialGradient id="topGlow" cx="26%" cy="20%" r="58%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Ambient bolt aura behind chip -->
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.40"/>
+      <stop offset="60%" stop-color="#2563EB" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Border sheen -->
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.82"/>
+      <stop offset="45%" stop-color="#3B82F6" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <!-- Chip body gradient -->
+    <linearGradient id="chipBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#273549"/>
+      <stop offset="55%" stop-color="#162032"/>
+      <stop offset="100%" stop-color="#0E1525"/>
+    </linearGradient>
+
+    <!-- Chip inner frame stroke -->
+    <linearGradient id="chipRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <!-- Pin metallic gradient (vertical) -->
+    <linearGradient id="pinV" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="50%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+
+    <!-- Pin metallic gradient (horizontal) -->
+    <linearGradient id="pinH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="50%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+
+    <!-- Lightning flash symbol -->
+    <linearGradient id="boltGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="35%" stop-color="#BAE6FD"/>
+      <stop offset="72%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+
+    <!-- Green ready LED -->
+    <radialGradient id="ledGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.90"/>
+      <stop offset="48%" stop-color="#10B981" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer rounded squircle container (all glow layers share exact rx/ry — zero clipPath artifacts) -->
+  <rect x="20" y="20" width="472" height="472" rx="108" ry="108" fill="url(#bgGrad)"/>
+  <rect x="20" y="20" width="472" height="472" rx="108" ry="108" fill="url(#topGlow)"/>
+  <rect x="20" y="20" width="472" height="472" rx="108" ry="108" fill="url(#centerGlow)"/>
+
+  <!-- Subtle top glass rim highlight strictly inside squircle -->
+  <path d="M 128 24 L 384 24 C 440 24 484 68 484 124 L 484 148 C 426 102 344 74 256 74 C 168 74 86 102 28 148 L 28 124 C 28 68 72 24 128 24 Z"
+        fill="#FFFFFF" fill-opacity="0.045"/>
+
+  <!-- Subtle PCB traces strictly inside squircle straight edges -->
+  <g fill="none" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 24 156 L 74 156 L 100 182"/>
+    <path d="M 156 24 L 156 74 L 182 100"/>
+    <path d="M 488 156 L 438 156 L 412 182"/>
+    <path d="M 356 24 L 356 74 L 330 100"/>
+    <path d="M 24 356 L 74 356 L 100 330"/>
+    <path d="M 156 488 L 156 438 L 182 412"/>
+    <path d="M 488 356 L 438 356 L 412 330"/>
+    <path d="M 356 488 L 356 438 L 330 412"/>
+  </g>
+  <!-- PCB micro vias -->
+  <g fill="#0F172A" stroke="#60A5FA" stroke-opacity="0.34" stroke-width="3">
+    <circle cx="74" cy="156" r="6"/>
+    <circle cx="438" cy="156" r="6"/>
+    <circle cx="74" cy="356" r="6"/>
+    <circle cx="438" cy="356" r="6"/>
+  </g>
+
+  <!-- Container border -->
+  <rect x="22" y="22" width="468" height="468" rx="106" ry="106" fill="none" stroke="url(#borderGrad)" stroke-width="4"/>
+
+  <!-- Pure vector drop shadow behind chip (portable across all SVG renderers) -->
+  <rect x="132" y="148" width="248" height="248" rx="38" ry="38" fill="#020617" fill-opacity="0.45"/>
+  <rect x="138" y="144" width="236" height="242" rx="34" ry="34" fill="#020617" fill-opacity="0.35"/>
+
+  <!-- Top pins (4 symmetric) -->
+  <g fill="url(#pinV)">
+    <rect x="176" y="88" width="20" height="58" rx="7"/>
+    <rect x="222" y="88" width="20" height="58" rx="7"/>
+    <rect x="268" y="88" width="20" height="58" rx="7"/>
+    <rect x="314" y="88" width="20" height="58" rx="7"/>
+  </g>
+  <!-- Bottom pins -->
+  <g fill="url(#pinV)">
+    <rect x="176" y="366" width="20" height="58" rx="7"/>
+    <rect x="222" y="366" width="20" height="58" rx="7"/>
+    <rect x="268" y="366" width="20" height="58" rx="7"/>
+    <rect x="314" y="366" width="20" height="58" rx="7"/>
+  </g>
+  <!-- Left pins -->
+  <g fill="url(#pinH)">
+    <rect x="88" y="176" width="58" height="20" rx="7"/>
+    <rect x="88" y="222" width="58" height="20" rx="7"/>
+    <rect x="88" y="268" width="58" height="20" rx="7"/>
+    <rect x="88" y="314" width="58" height="20" rx="7"/>
+  </g>
+  <!-- Right pins -->
+  <g fill="url(#pinH)">
+    <rect x="366" y="176" width="58" height="20" rx="7"/>
+    <rect x="366" y="222" width="58" height="20" rx="7"/>
+    <rect x="366" y="268" width="58" height="20" rx="7"/>
+    <rect x="366" y="314" width="58" height="20" rx="7"/>
+  </g>
+
+  <!-- MCU Package outer housing -->
+  <rect x="136" y="136" width="240" height="240" rx="34" ry="34"
+        fill="url(#chipBody)" stroke="url(#chipRim)" stroke-width="6"/>
+
+  <!-- MCU Inner recessed die frame -->
+  <rect x="164" y="164" width="184" height="184" rx="20" ry="20"
+        fill="#0B1324" stroke="#334155" stroke-width="3"/>
+
+  <!-- Pin-1 orientation dimple -->
+  <circle cx="182" cy="182" r="8" fill="#60A5FA" fill-opacity="0.92"/>
+
+  <!-- Soft vector halo behind lightning bolt -->
+  <path d="M 274 176 L 198 272 L 250 272 L 236 336 L 314 238 L 260 238 Z"
+        fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Central high-contrast flash / programming bolt -->
+  <path d="M 274 176 L 198 272 L 250 272 L 236 336 L 314 238 L 260 238 Z"
+        fill="url(#boltGrad)" stroke="#E0F2FE" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Top-right SWD active / connected LED -->
+  <circle cx="388" cy="124" r="28" fill="url(#ledGlow)"/>
+  <circle cx="388" cy="124" r="12" fill="#10B981" stroke="#ECFDF5" stroke-width="2.5"/>
+  <circle cx="384" cy="120" r="3.5" fill="#D1FAE5"/>
+</svg>

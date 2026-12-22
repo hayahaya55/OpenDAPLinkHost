@@ -1,0 +1,118 @@
+{
+  "name": "PY32F0xx Option Bytes (Open Schema)",
+  "base_address": "0x1FFF0E80",
+  "length": 16,
+  "default_bytes": [
+    170,
+    190,
+    85,
+    65,
+    255,
+    0,
+    0,
+    255,
+    255,
+    255,
+    0,
+    0,
+    255,
+    255,
+    0,
+    0
+  ],
+  "notes": "PY32F0xx 通用选项字节参考模板，请结合芯片手册核对具体位域。",
+  "fields": [
+    {
+      "name": "RDP",
+      "label": "读保护 (RDP)",
+      "byte_offset": 0,
+      "bit_offset": 0,
+      "bit_width": 8,
+      "choices": [
+        {
+          "value": "0xAA",
+          "label": "0xAA - Level 0 (未保护)"
+        },
+        {
+          "value": "0x55",
+          "label": "0x55 - Level 1 (读保护)"
+        }
+      ]
+    },
+    {
+      "name": "BOR_EN",
+      "label": "欠压复位使能 (BOR_EN)",
+      "byte_offset": 1,
+      "bit_offset": 0,
+      "bit_width": 1,
+      "choices": [
+        {
+          "value": "0",
+          "label": "0 - 关闭 BOR"
+        },
+        {
+          "value": "1",
+          "label": "1 - 开启 BOR"
+        }
+      ]
+    },
+    {
+      "name": "BOR_LEV",
+      "label": "BOR 阈值档位",
+      "byte_offset": 1,
+      "bit_offset": 1,
+      "bit_width": 3,
+      "choices": [
+        {
+          "value": "0",
+          "label": "0 - 1.7V/1.8V"
+        },
+        {
+          "value": "1",
+          "label": "1 - 1.9V/2.0V"
+        },
+        {
+          "value": "2",
+          "label": "2 - 2.1V/2.2V"
+        },
+        {
+          "value": "3",
+          "label": "3 - 2.3V/2.4V"
+        },
+        {
+          "value": "4",
+          "label": "4 - 2.5V/2.6V"
+        },
+        {
+          "value": "5",
+          "label": "5 - 2.7V/2.8V"
+        },
+        {
+          "value": "6",
+          "label": "6 - 2.9V/3.0V"
+        },
+        {
+          "value": "7",
+          "label": "7 - 3.1V/3.2V"
+        }
+      ]
+    },
+    {
+      "name": "IWDG_SW",
+      "label": "IWDG 软件/硬件",
+      "byte_offset": 1,
+      "bit_offset": 4,
+      "bit_width": 1,
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - 软件看门狗"
+        },
+        {
+          "value": "0",
+          "label": "0 - 硬件看门狗"
+        }
+      ]
+    }
+  ]
+}

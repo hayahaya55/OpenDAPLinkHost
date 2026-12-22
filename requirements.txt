@@ -1,0 +1,5 @@
+PySide6>=6.5.0
+# Optional: enhanced multi-probe backend (CMSIS-DAP v2 WinUSB, ST-Link, J-Link)
+# pyocd>=0.36.0
+# Optional: package standalone exe
+# pyinstaller>=6.0.0

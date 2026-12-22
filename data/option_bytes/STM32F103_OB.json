@@ -1,0 +1,112 @@
+{
+  "name": "STM32F103 Option Bytes",
+  "base_address": "0x1FFFF800",
+  "length": 16,
+  "default_bytes": [
+    165,
+    90,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0,
+    255,
+    0
+  ],
+  "notes": "标准 STM32F103 选项字节（含 RDP / USER / Data0 / Data1 / WRP0..3 及其反码）。",
+  "fields": [
+    {
+      "name": "RDP",
+      "label": "读保护 (RDP)",
+      "byte_offset": 0,
+      "bit_offset": 0,
+      "bit_width": 8,
+      "description": "0xA5 表示解除读保护，其他值表示启用读保护。",
+      "choices": [
+        {
+          "value": "0xA5",
+          "label": "0xA5 - Level 0 (未保护)"
+        },
+        {
+          "value": "0x00",
+          "label": "0x00 - Level 1 (读保护)"
+        }
+      ]
+    },
+    {
+      "name": "WDG_SW",
+      "label": "独立看门狗模式 (WDG_SW)",
+      "byte_offset": 2,
+      "bit_offset": 0,
+      "bit_width": 1,
+      "description": "1=软件看门狗，0=硬件看门狗。",
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - 软件看门狗"
+        },
+        {
+          "value": "0",
+          "label": "0 - 硬件看门狗"
+        }
+      ]
+    },
+    {
+      "name": "nRST_STOP",
+      "label": "Stop 模式复位 (nRST_STOP)",
+      "byte_offset": 2,
+      "bit_offset": 1,
+      "bit_width": 1,
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - 进入 Stop 不复位"
+        },
+        {
+          "value": "0",
+          "label": "0 - 进入 Stop 产生复位"
+        }
+      ]
+    },
+    {
+      "name": "nRST_STDBY",
+      "label": "Standby 模式复位 (nRST_STDBY)",
+      "byte_offset": 2,
+      "bit_offset": 2,
+      "bit_width": 1,
+      "choices": [
+        {
+          "value": "1",
+          "label": "1 - 进入 Standby 不复位"
+        },
+        {
+          "value": "0",
+          "label": "0 - 进入 Standby 产生复位"
+        }
+      ]
+    },
+    {
+      "name": "Data0",
+      "label": "用户数据 Data0",
+      "byte_offset": 4,
+      "bit_offset": 0,
+      "bit_width": 8,
+      "choices": []
+    },
+    {
+      "name": "Data1",
+      "label": "用户数据 Data1",
+      "byte_offset": 6,
+      "bit_offset": 0,
+      "bit_width": 8,
+      "choices": []
+    }
+  ]
+}
